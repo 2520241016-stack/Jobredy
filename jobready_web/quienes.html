@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobReady - Quiénes somos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.jpeg" alt="JobReady Logo" class="logo-img">
+                <span>JobReady</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quienes.html" class="active">Quiénes somos</a></li>
+                <li><a href="contacto.html">Contáctenos</a></li>
+                <li><a href="#" onclick="abrirModalLogin(); return false;">Entrevistador IA</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 style="color: var(--primary); margin-bottom: 1rem; font-size: 2.2rem;">Quiénes Somos</h1>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;"><strong>JobReady</strong> es un sistema de software avanzado enfocado en reducir la brecha laboral mediante simulaciones de entrevistas impulsadas por tecnología de punta, brindando a los candidatos un espacio seguro de preparación profesional.</p>
+
+            <div class="card-container" style="margin-top: 0; margin-bottom: 2.5rem;">
+                <div class="card" style="background: var(--bg-light);">
+                    <h3>Misión</h3>
+                    <p>Brindar una herramienta digital accesible, interactiva y de alta calidad para el entrenamiento en entrevistas laborales, empoderando a los profesionales en su inserción al mercado de trabajo.</p>
+                </div>
+                <div class="card" style="background: var(--bg-light);">
+                    <h3>Visión</h3>
+                    <p>Convertirnos en la plataforma líder de preparación y entrenamiento laboral a nivel regional y nacional, integrando continuamente innovaciones en inteligencia artificial.</p>
+                </div>
+            </div>
+
+            <section style="margin-bottom: 2.5rem;">
+                <h2 style="color: var(--primary); margin-bottom: 1rem;">Objetivos del Sistema</h2>
+                <ul style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 1.05rem;">
+                    <li>Simular entornos de entrevista reales y personalizados por áreas de conocimiento.</li>
+                    <li>Evaluar el rendimiento del usuario bajo métricas objetivas y constructivas.</li>
+                    <li>Garantizar la persistencia, integridad y seguridad absoluta de los datos de los usuarios.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Integrantes Responsables</h2>
+                <p style="font-size: 1.05rem;">Desarrollado con rigor técnico por estudiantes de la tecnología en Desarrollo de Sistemas Informáticos de COREDUCACION <strong>JOSE DANIEL RUBIO CERQUERA, JUAN DAVID RODRIGUEZ PATIÑO, LAURA GOMEZ, GABRIEL RAMIREZ</strong></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobReady - COREDUCACIÓN. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Ventana modal de inicio de sesión para el Entrevistador -->
+    <div id="modalLogin" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <span class="modal-close" onclick="cerrarModalLogin()">&times;</span>
+            <h2>Acceso al Entrevistador</h2>
+            <p>Ingresa tus credenciales para comenzar la simulación</p>
+
+            <form action="validar_login.php" method="POST" style="margin-top: 1rem;">
+                <div class="form-group">
+                    <label for="usuario">Usuario o Correo</label>
+                    <input type="text" id="usuario" name="usuario" required placeholder="Ingresa tu usuario">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px; border: none; cursor: pointer;">Ingresar</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.1rem; font-size: 0.92rem; color: #64748b;">
+                ¿No tienes cuenta? <a href="registro.php" style="color: var(--accent); font-weight: 600; text-decoration: none;">Regístrate ahora</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalLogin() {
+            document.getElementById('modalLogin').style.display = 'flex';
+        }
+
+        function cerrarModalLogin() {
+            document.getElementById('modalLogin').style.display = 'none';
+        }
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('modalLogin');
+            if (event.target === modal) {
+                cerrarModalLogin();
+            }
+        });
+    </script>
+</body>
+</html>

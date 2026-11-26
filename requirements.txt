@@ -1,0 +1,3 @@
+flask
+gunicorn
+mysqul-connertor-python

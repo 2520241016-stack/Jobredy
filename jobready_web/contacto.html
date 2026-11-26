@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobReady - Contáctenos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Ajustes responsivos para versión móvil en Contáctenos */
+        @media (max-width: 820px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 1rem;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem 1rem;
+            }
+
+            .hero.hero-subpage {
+                margin: 1rem;
+                padding: 2rem 1.2rem;
+            }
+
+            .hero.hero-subpage h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-wrapper {
+                display: flex !important;
+                flex-direction: column !important;
+                grid-template-columns: 1fr !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 1rem 2rem !important;
+                margin: 0 auto !important;
+                gap: 1.25rem !important;
+                box-sizing: border-box !important;
+            }
+
+            .contact-info,
+            .contact-form-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 1.4rem 1.2rem !important;
+                box-sizing: border-box !important;
+            }
+
+            .contact-info .info-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+
+            .form-contacto input,
+            .form-contacto textarea,
+            .btn-submit {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.jpeg" alt="JobReady Logo" class="logo-img">
+                <span>JobReady</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quienes.html">Quiénes somos</a></li>
+                <li><a href="contacto.html" class="active">Contáctenos</a></li>
+                <li><a href="#" onclick="abrirModalLogin(); return false;">Entrevistador IA</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Encabezado tipo Banner -->
+        <section class="hero hero-subpage">
+            <h1>Contáctenos</h1>
+            <p>¿Tienes dudas sobre el simulador JobReady o deseas conocer más sobre el proyecto? Estamos listos para escucharte.</p>
+        </section>
+
+        <!-- Contenedor principal en cuadrícula (Información + Formulario) -->
+        <div class="contact-wrapper">
+            <!-- Columna izquierda: Tarjetas de información rápida -->
+            <aside class="contact-info">
+                <div class="card info-card">
+                    <h3>🏛️ Institución</h3>
+                    <p>Proyecto académico desarrollado en <strong>COREDUCACIÓN</strong> – Tecnología en Desarrollo de Sistemas Informáticos.</p>
+                </div>
+
+                <div class="card info-card">
+                    <h3>🤖 Soporte Técnico</h3>
+                    <p>Consultas sobre funcionamiento del simulador de entrevistas virtuales, retroalimentación con IA y acceso al sistema.</p>
+                </div>
+
+                <div class="card info-card">
+                    <h3>⚡ Respuesta Rápida</h3>
+                    <p>Nuestro equipo revisará tu solicitud y se pondrá en contacto contigo a través de tu correo electrónico.</p>
+                </div>
+            </aside>
+
+            <!-- Columna derecha: Formulario intacto en funcionalidad -->
+            <div class="container contact-form-container">
+                <div class="form-header">
+                    <h2>Envíanos un mensaje</h2>
+                    <p>Completa todos los campos obligatorios para procesar tu solicitud.</p>
+                </div>
+
+                <form action="procesar.php" method="POST" class="form-contacto" id="formContacto">
+                    <div class="input-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana María Pérez">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Motivo de tu mensaje">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobReady - COREDUCACIÓN. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Ventana modal de inicio de sesión para el Entrevistador -->
+    <div id="modalLogin" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <span class="modal-close" onclick="cerrarModalLogin()">&times;</span>
+            <h2>Acceso al Entrevistador</h2>
+            <p>Ingresa tus credenciales para comenzar la simulación</p>
+
+            <form action="validar_login.php" method="POST" style="margin-top: 1rem;">
+                <div class="form-group">
+                    <label for="usuario">Usuario o Correo</label>
+                    <input type="text" id="usuario" name="usuario" required placeholder="Ingresa tu usuario">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px; border: none; cursor: pointer;">Ingresar</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.1rem; font-size: 0.92rem; color: #64748b;">
+                ¿No tienes cuenta? <a href="registro.php" style="color: var(--accent); font-weight: 600; text-decoration: none;">Regístrate ahora</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Validaciones del lado del cliente (JavaScript) + Control de Modal -->
+    <script>
+        function abrirModalLogin() {
+            document.getElementById('modalLogin').style.display = 'flex';
+        }
+
+        function cerrarModalLogin() {
+            document.getElementById('modalLogin').style.display = 'none';
+        }
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('modalLogin');
+            if (event.target === modal) {
+                cerrarModalLogin();
+            }
+        });
+
+        document.getElementById("formContacto").addEventListener("submit", function (e) {
+            const nombre = document.getElementById("nombre").value.trim();
+            const correo = document.getElementById("correo").value.trim();
+            const asunto = document.getElementById("asunto").value.trim();
+            const mensaje = document.getElementById("mensaje").value.trim();
+
+            if (!nombre || !correo || !asunto || !mensaje) {
+                e.preventDefault();
+                alert("Por favor, completa todos los campos obligatorios antes de enviar.");
+                return;
+            }
+
+            const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regexCorreo.test(correo)) {
+                e.preventDefault();
+                alert("Por favor, ingresa un formato de correo electrónico válido.");
+                return;
+            }
+        });
+    </script>
+</body>
+</html>
